@@ -1,0 +1,127 @@
+{
+  "slug": "ai-for-teachers",
+  "title": "AI for Teachers",
+  "subtitle": "Plan Lessons Faster, Mark Fairly and Teach Students to Use AI Honestly",
+  "author": "Samuel Gideon Omurok",
+  "publisher": "Novaris AI Training and Publishing",
+  "edition": "First edition, December 2026",
+  "price": 4.99,
+  "currency": "USD",
+  "status": "coming-soon",
+  "category": "AI for Teachers",
+  "cover": [
+    "#0e7490",
+    "#b45309"
+  ],
+  "coverImage": "/covers/ai-for-teachers.jpg",
+  "description": "A teacher's work does not end when the bell rings. There is the scheme of work to write, the exam to set, the pile of scripts to mark, the slides to prepare and the holiday homework to put together.",
+  "minutes": 30,
+  "freeCount": 2,
+  "sections": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "free": true,
+      "minutes": 1,
+      "content": "A teacher's work does not end when the bell rings. There is the scheme of work to write, the exam to set, the pile of scripts to mark, the slides to prepare and the holiday homework to put together. Much of it happens at night, at the kitchen table.\n\nThis book shows you how to use AI for that work. It does not ask you to become a technology expert. If you can send a message on your phone, you can follow every step.\n\n### The five jobs this book helps with\n\n1. **Scheming:** writing schemes of work and lesson plans (Chapter 3)\n2. **Setting exams:** writing questions and marking guides (Chapter 4)\n3. **Marking exams:** marking fairly and giving useful feedback (Chapter 5)\n4. **Online display:** preparing slides, notes and class pages for a screen (Chapter 6)\n5. **Holiday homework:** making study packs that students can really finish (Chapter 7)\n\nThe other chapters give you what you need around those jobs: how to ask AI well, how to teach large classes with few resources, and how to keep students safe and honest.\n\n### Who this book is for\n\n- Primary and secondary teachers who are new to AI\n- Tutors, trainers and heads of department\n- Teachers in schools with one laptop, or none\n\nThe examples come from Uganda, the United Arab Emirates and other countries. The steps work in any school, but the rules do not. Chapter 9 explains which rules to check.\n\n### One rule for the whole book\n\n**AI drafts. The teacher decides.** AI does not know your students, and it can be wrong while sounding sure. You check every fact, every answer and every mark before it reaches a child. Keep that rule and AI becomes a useful assistant. Break it and you will spend your saved time repairing mistakes.\n\n### How to use this book\n\nRead Chapters 1 and 2 first. Then go straight to the job that takes most of your time. Keep an AI assistant open beside you, such as ChatGPT, Claude, Gemini or Copilot. In the prompts, replace the words in square brackets with your own details."
+    },
+    {
+      "id": "chapter-1-what-ai-can-and-cannot-do-for-a-teacher",
+      "title": "Chapter 1: What AI Can and Cannot Do for a Teacher",
+      "free": true,
+      "minutes": 2,
+      "content": "An AI assistant is a computer program that answers in ordinary language. You type a request, called a **prompt**, and it writes a reply. It learned patterns from a very large amount of text, and it uses those patterns to produce words that fit your request.\n\nSo it is very good at producing a clear first draft. But it is not a book of facts, and it does not know whether what it wrote is true.\n\n### Where AI helps\n\n| Your job | What AI can draft | What you must still do |\n| --- | --- | --- |\n| Scheme of work | A week-by-week table from your syllabus | Check the order, the timing and the coverage |\n| Exam | Questions at different levels, with a marking guide | Work out every answer yourself |\n| Marking | Feedback comments and a list of common errors | Read the work and give the mark |\n| Online display | Slide text, notes and speaker points | Remove extra words and check every fact |\n| Holiday homework | A day-by-day pack with answers | Make sure every child can do it at home |\n\n### Where AI goes wrong\n\n- **It invents.** It can give you a book that does not exist, a wrong date or a false quotation.\n- **It makes mistakes in sums.** It may show neat working and a wrong answer.\n- **It guesses your syllabus.** If you do not paste the syllabus, it will write one that sounds right for a different country.\n- **It repeats old ideas about people.** It may make every doctor a man and every cook a woman. Change that.\n- **It forgets local life.** It may write about snow and subways for children who know neither.\n\n### Example: a wrong answer that looks right\n\nImagine you ask AI for a question on percentage profit, and it gives you this:\n\n> A trader buys beans for UGX 160,000 and sells them for UGX 184,000. Find the percentage profit. Answer: 13%.\n\nThe profit is UGX 24,000. The AI divided it by the selling price: 24,000 ÷ 184,000 is about 13%. Percentage profit uses the cost price, so the right answer is 24,000 ÷ 160,000 = 15%.\n\nIf that answer went into your marking guide, every student who was right would lose marks. This is why you work out each answer yourself.\n\n### Three kinds of work\n\nBefore you use AI, ask which kind of work you have in front of you.\n\n- **Give it to AI first:** first drafts, layouts, ideas, simpler versions of a text, lists of examples.\n- **Do it together:** exam questions, feedback comments, letters to parents.\n- **Keep it for yourself:** final marks, decisions about a child, discipline, anything private, and the talk with a student who is struggling.\n\n### Try it now\n\nChoose a topic you know very well. Paste this prompt and look for mistakes. Finding them in your own subject teaches you how carefully to check.\n\n> Explain \\[topic\\] for \\[class or year group\\] in 150 words. Then write three questions with answers.\n\n### Chapter summary\n\nAI writes good first drafts and makes confident mistakes. Use it to start work, not to finish it. Marks, private matters and decisions about children stay with you."
+    },
+    {
+      "id": "chapter-2-asking-ai-the-right-way",
+      "title": "Chapter 2: Asking AI the Right Way",
+      "free": false,
+      "minutes": 2,
+      "teaser": "Many teachers try AI once, get a dull answer and stop. The cause is usually the request."
+    },
+    {
+      "id": "chapter-3-schemes-of-work-and-lesson-plans",
+      "title": "Chapter 3: Schemes of Work and Lesson Plans",
+      "free": false,
+      "minutes": 3,
+      "teaser": "Scheming is slow because it is really three jobs in one: reading the syllabus, sharing the topics across the weeks, and filling in a table. AI is good at the table."
+    },
+    {
+      "id": "chapter-4-setting-exam-questions",
+      "title": "Chapter 4: Setting Exam Questions",
+      "free": false,
+      "minutes": 3,
+      "teaser": "A good exam is balanced, fair and free of mistakes. AI can write many questions quickly."
+    },
+    {
+      "id": "chapter-5-marking-exams-and-giving-feedback",
+      "title": "Chapter 5: Marking Exams and Giving Feedback",
+      "free": false,
+      "minutes": 3,
+      "teaser": "Marking takes time because there is so much of it. If you have 80 scripts and need 6 minutes for each, that is 480 minutes, or 8 hours."
+    },
+    {
+      "id": "chapter-6-slides-notes-and-online-display",
+      "title": "Chapter 6: Slides, Notes and Online Display",
+      "free": false,
+      "minutes": 2,
+      "teaser": "Preparing something for a screen can take longer than teaching it. Finding pictures, choosing colours and moving boxes can eat a whole evening."
+    },
+    {
+      "id": "chapter-7-holiday-homework-and-study-packs",
+      "title": "Chapter 7: Holiday Homework and Study Packs",
+      "free": false,
+      "minutes": 3,
+      "teaser": "Holiday homework often fails for simple reasons. It is too long, it needs a book that is locked at school, or one student copies it for ten others on the last night."
+    },
+    {
+      "id": "chapter-8-large-classes-mixed-levels-and-few-resources",
+      "title": "Chapter 8: Large Classes, Mixed Levels and Few Resources",
+      "free": false,
+      "minutes": 2,
+      "teaser": "Much advice about AI assumes that every student has a laptop. Many teachers have 70 students, one phone and electricity on some days."
+    },
+    {
+      "id": "chapter-9-students-honesty-and-safety",
+      "title": "Chapter 9: Students, Honesty and Safety",
+      "free": false,
+      "minutes": 3,
+      "teaser": "Your students may already use AI. Some use it to learn, some to copy, and some without knowing the risks."
+    },
+    {
+      "id": "chapter-10-your-30-day-plan",
+      "title": "Chapter 10: Your 30-Day Plan",
+      "free": false,
+      "minutes": 1,
+      "teaser": "Do not change everything at once. Spend about 15 minutes a day, five days a week, and begin with the job that tires you most."
+    },
+    {
+      "id": "extras-30-prompts-for-teachers",
+      "title": "Extras: 30 Prompts for Teachers",
+      "free": false,
+      "minutes": 2,
+      "teaser": "Paste your class card first, then the prompt. Turn this syllabus section into a scheme of work for [number] weeks with [number] lessons each."
+    },
+    {
+      "id": "one-page-checklist",
+      "title": "One-Page Checklist",
+      "free": false,
+      "minutes": 1,
+      "teaser": "Before I use AI My school and my country allow it for this job I have removed all names and private details I have pasted the real syllabus or notes Before students see it I have checked every fact I have worked out every answer myself The marks add up The level and the examples fit my class Students can do it with what they have When I mark I read the…"
+    },
+    {
+      "id": "sources-and-further-reading",
+      "title": "Sources and Further Reading",
+      "free": false,
+      "minutes": 1,
+      "teaser": "These sources were checked in December 2026. Rules change, so look for the newest version."
+    },
+    {
+      "id": "about-the-author",
+      "title": "About the Author",
+      "free": false,
+      "minutes": 1,
+      "teaser": "Samuel Gideon Omurok is the founder of Novaris AI Training and Publishing. Born in Serere District in eastern Uganda in 1982, Samuel attended St. Aloysius Demonstration Primary School in Ngora, then Teso College Aloet for his ordinary-level secondary education and Teso Integrated Secondary School for advanced level."
+    }
+  ]
+}

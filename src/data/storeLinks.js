@@ -5,6 +5,7 @@ export const storeLinks = {
   'ai-for-beginners': '',
   'ai-for-job-seekers': '',
   'prompt-engineering-for-everyone': '',
+  'ai-for-teachers': '',
 };
 
 /** The link if it is a real https Selar address, otherwise null — a typo can never send a buyer to the wrong site. */

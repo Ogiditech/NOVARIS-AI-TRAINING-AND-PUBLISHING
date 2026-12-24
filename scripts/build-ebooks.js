@@ -89,6 +89,22 @@ export const BOOKS = [
     free: [/^introduction\b/i, /^chapter\s*(1|one)\b(?!\d)/i],
     skip: [/^contents$/i], // printed table of contents — the reader shows its own
   },
+  {
+    slug: 'ai-for-teachers',
+    source: 'content/ebooks/ai-for-teachers.md',
+    title: 'AI for Teachers',
+    subtitle: 'Plan Lessons Faster, Mark Fairly and Teach Students to Use AI Honestly',
+    author: 'Samuel Gideon Omurok',
+    publisher: 'Novaris AI Training and Publishing',
+    edition: 'First edition, December 2026',
+    price: 4.99,
+    currency: 'USD',
+    status: 'coming-soon',
+    category: 'AI for Teachers',
+    cover: ['#0e7490', '#b45309'],
+    coverImage: '/covers/ai-for-teachers.jpg',
+    free: [/^introduction\b/i, /^chapter\s*(1|one)\b(?!\d)/i],
+  },
 ];
 
 /** Headings may contain HTML entities from editors (e.g. "About the Author&#32;"). */
