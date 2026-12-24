@@ -88,7 +88,7 @@ app.all('/api/*', async (req, res) => {
   }
 });
 
-const server = app.listen(PORT, () => console.log(`[api] /api functions ready on http://localhost:${PORT} (proxied through Vite)`));
+const server = app.listen(PORT, '127.0.0.1', () => console.log(`[api] /api functions ready on http://localhost:${PORT} (proxied through Vite)`));
 server.on('error', (err) => {
   if (err.code === 'EADDRINUSE') {
     console.error(`\n[api] Port ${PORT} is already in use — another Novaris API server is probably still running.\n[api] Close the other terminal (or restart your computer) and run "npm run dev" again.\n`);

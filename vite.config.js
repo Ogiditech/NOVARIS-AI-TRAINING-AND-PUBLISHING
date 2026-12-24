@@ -8,7 +8,7 @@ export default defineConfig({
     port: 5190,
     open: false,
     // /api is served by server/dev-api.mjs (same handlers Vercel runs in production).
-    proxy: { '/api': { target: 'http://localhost:3001', changeOrigin: false } },
+    proxy: { '/api': { target: 'http://127.0.0.1:3001', changeOrigin: false } },
   },
   build: {
     rollupOptions: {

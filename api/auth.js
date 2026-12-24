@@ -1,4 +1,5 @@
 // /api/auth/signup · /api/auth/login · /api/auth/logout · /api/auth/me   (rewritten to /api/auth?action=…)
+import crypto from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import { db } from './_lib/db.js';
 import { route, readBody, parse, HttpError } from './_lib/http.js';
@@ -30,12 +31,19 @@ async function signup(req, res) {
   res.status(201).json({ user: publicUser(rows[0]) });
 }
 
+// Compared when the email is unknown, so a wrong email takes as long as a wrong password and cannot be told apart by timing.
+const DUMMY_HASH = bcrypt.hashSync(crypto.randomBytes(24).toString('hex'), 11);
+
 async function login(req, res) {
   await rateLimit(req, 'login', { limit: 20, windowSeconds: 600 });
   const { email, password } = parse(loginSchema, readBody(req));
+  // One account can be tried 10 times in 15 minutes, however many addresses the attempts come from.
+  await rateLimit(req, 'login-account', { limit: 10, windowSeconds: 900, subject: crypto.createHash('sha256').update(email).digest('hex').slice(0, 32) });
   const sql = db();
   const [row] = await sql.query(`SELECT ${USER_FIELDS}, password_hash, is_demo FROM users WHERE email = $1`, [email]);
-  const valid = row && !row.is_demo && row.password_hash.startsWith('$2') && (await bcrypt.compare(password, row.password_hash));
+  const usable = Boolean(row) && !row.is_demo && row.password_hash.startsWith('$2');
+  const matches = await bcrypt.compare(password, usable ? row.password_hash : DUMMY_HASH);
+  const valid = usable && matches;
   if (!valid) throw new HttpError(401, 'That email and password do not match. Please try again.', { fieldErrors: { password: 'That email and password do not match.' } });
   await startSession(res, row.id);
   return { user: publicUser(row) };

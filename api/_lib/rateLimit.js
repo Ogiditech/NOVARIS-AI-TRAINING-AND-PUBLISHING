@@ -2,9 +2,10 @@
 import { db } from './db.js';
 import { HttpError, clientIp } from './http.js';
 
-export async function rateLimit(req, bucket, { limit, windowSeconds }) {
+// Counts by IP address, or by `subject` when given (e.g. a hashed email, so many IPs cannot share the guessing).
+export async function rateLimit(req, bucket, { limit, windowSeconds, subject }) {
   const sql = db();
-  const key = `${bucket}:${clientIp(req)}`;
+  const key = `${bucket}:${subject ?? clientIp(req)}`;
   const [row] = await sql`
     INSERT INTO rate_limits (key, hits, window_start) VALUES (${key}, 1, now())
     ON CONFLICT (key) DO UPDATE SET

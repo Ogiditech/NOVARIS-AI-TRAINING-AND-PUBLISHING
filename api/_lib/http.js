@@ -37,6 +37,17 @@ export function clientIp(req) {
   return (Array.isArray(fwd) ? fwd[0] : fwd || '').split(',')[0].trim() || req.socket?.remoteAddress || 'unknown';
 }
 
+// Browsers send Origin with every POST, PATCH and DELETE. If it names another website, refuse the request.
+function assertSameOrigin(req) {
+  const origin = req.headers.origin;
+  if (!origin || ['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return;
+  let host = null;
+  try { host = new URL(origin).host; } catch { /* "null" or malformed */ }
+  if (!host || host !== (req.headers['x-forwarded-host'] || req.headers.host)) {
+    throw new HttpError(403, 'This request came from another website and was blocked.', { code: 'cross_origin' });
+  }
+}
+
 // Wraps a map of { GET, POST, … } handlers with method routing and consistent JSON errors.
 export function route(methods) {
   return async function handler(req, res) {
@@ -47,6 +58,7 @@ export function route(methods) {
       return res.status(405).json({ error: 'Method not allowed.' });
     }
     try {
+      assertSameOrigin(req);
       const result = await fn(req, res);
       if (!res.headersSent) res.status(200).json(result ?? { ok: true });
     } catch (err) {
