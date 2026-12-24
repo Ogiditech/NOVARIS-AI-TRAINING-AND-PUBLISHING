@@ -105,6 +105,22 @@ export const BOOKS = [
     coverImage: '/covers/ai-for-teachers.jpg',
     free: [/^introduction\b/i, /^chapter\s*(1|one)\b(?!\d)/i],
   },
+  {
+    slug: 'ai-for-real-estate-agents',
+    source: 'content/ebooks/ai-for-real-estate-agents.md',
+    title: 'AI for Real Estate Agents',
+    subtitle: 'Write Better Listings, Answer Clients Faster and Build Trust',
+    author: 'Samuel Gideon Omurok',
+    publisher: 'Novaris AI Training and Publishing',
+    edition: 'First edition, December 2026',
+    price: 4.99,
+    currency: 'USD',
+    status: 'coming-soon',
+    category: 'AI for Business',
+    cover: ['#c2410c', '#7c2d12'],
+    coverImage: '/covers/ai-for-real-estate-agents.jpg',
+    free: [/^introduction\b/i, /^chapter\s*(1|one)\b(?!\d)/i],
+  },
 ];
 
 /** Headings may contain HTML entities from editors (e.g. "About the Author&#32;"). */

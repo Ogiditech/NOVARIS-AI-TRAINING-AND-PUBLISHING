@@ -1,0 +1,127 @@
+{
+  "slug": "ai-for-real-estate-agents",
+  "title": "AI for Real Estate Agents",
+  "subtitle": "Write Better Listings, Answer Clients Faster and Build Trust",
+  "author": "Samuel Gideon Omurok",
+  "publisher": "Novaris AI Training and Publishing",
+  "edition": "First edition, December 2026",
+  "price": 4.99,
+  "currency": "USD",
+  "status": "coming-soon",
+  "category": "AI for Business",
+  "cover": [
+    "#c2410c",
+    "#7c2d12"
+  ],
+  "coverImage": "/covers/ai-for-real-estate-agents.jpg",
+  "description": "An agent sells trust. The client is about to make one of the biggest payments of their life, and they want to know three things.",
+  "minutes": 28,
+  "freeCount": 2,
+  "sections": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "free": true,
+      "minutes": 1,
+      "content": "An agent sells trust. The client is about to make one of the biggest payments of their life, and they want to know three things. Is this property real? Is this price fair? Will this agent tell me the truth?\n\nMuch of your day goes to other work: writing descriptions, sending the same answers on WhatsApp, chasing people after viewings and typing notes. AI can take a lot of that writing off your hands. This gives you more time for the part that only you can do: visiting properties, meeting owners and helping people decide.\n\nYou do not need technical skills. If you can send a message on your phone, you can follow every step.\n\n### Who this book is for\n\n- Agents and brokers who are new to AI\n- Small property companies without a marketing team\n- Landlords and property managers who find their own tenants\n- People who want to start in real estate and learn good habits early\n\nThe examples come from Uganda, the United Arab Emirates and other countries. The steps work anywhere, but the rules do not. Chapter 9 shows what to check.\n\n### One rule for the whole book\n\n**AI writes the words. You prove the facts.** AI has never visited your property. If you do not give it a fact, it may invent one, and a client can lose money because of it. Nothing goes to a client until you have checked it against the property, the papers or the owner.\n\n### How to use this book\n\nRead Chapters 1 and 2 first. Then go to the job that takes most of your time. Keep an AI assistant open beside you, such as ChatGPT, Claude, Gemini or Copilot. In the prompts, replace the words in square brackets with your own details."
+    },
+    {
+      "id": "chapter-1-what-ai-can-and-cannot-do-for-an-agent",
+      "title": "Chapter 1: What AI Can and Cannot Do for an Agent",
+      "free": true,
+      "minutes": 1,
+      "content": "An AI assistant is a computer program that answers in ordinary language. You type a request, called a **prompt**, and it writes a reply. It learned patterns from a very large amount of text. That makes it a fast writer. It does not make it a witness to your property.\n\n### Where AI helps\n\n| Your job | What AI can draft | What you must still do |\n| --- | --- | --- |\n| Listings | A clear description from your notes | Check every fact against the property |\n| Social media | Captions, video scripts, posting ideas | Use real photos and follow the advert rules |\n| Enquiries | Replies and questions to ask | Know what is available today |\n| Follow-up | Messages after a viewing | Decide who wants to hear from you |\n| Research | A table of properties you found | Find the real prices |\n| Paperwork | A plain summary of a long document | Send the client to a lawyer |\n\n### Where AI goes wrong\n\n- **It invents features.** Ask for a \"nice description\" and it may add a pool, a sea view or a school nearby.\n- **It guesses distance.** \"Five minutes from the metro\" sounds good and may be false.\n- **It gives old prices.** It may not know what happened in your market last month.\n- **It mixes up units.** Square metres, square feet, acres and decimals are easy to confuse.\n- **It sounds sure about the law.** It can give you a rule from another country, or one that never existed.\n\n### Example: the invented view\n\nImagine you type: *Write a listing for a two-bedroom flat in Kololo.* AI may answer like this:\n\n> Enjoy stunning city views from this fully furnished apartment, with a gym, backup power and 24-hour security, only five minutes from top schools.\n\nYou told it three things: two bedrooms, flat, Kololo. It added a view, furniture, a gym, power, security, schools and a time. If you post this and the flat has no generator, the client will not blame AI. The client will blame you.\n\n### Three kinds of work\n\n- **Give it to AI first:** drafts, layouts, shorter versions, translations, lists of questions.\n- **Do it together:** listings, price tables, replies to difficult messages.\n- **Keep it for yourself:** facts about the property, the price, promises, money, checking papers, and any talk with a worried client.\n\n### Try it now\n\nPaste this prompt and count how many facts the AI adds that you never gave it.\n\n> Write a 60-word description of a \\[number\\]-bedroom \\[house or flat\\] in \\[area\\].\n\n### Chapter summary\n\nAI is a fast writer that has never seen your property. Use it for words. Facts, prices and promises stay with you."
+    },
+    {
+      "id": "chapter-2-asking-ai-the-right-way",
+      "title": "Chapter 2: Asking AI the Right Way",
+      "free": false,
+      "minutes": 2,
+      "teaser": "Most weak answers come from weak requests. The cure is to give AI your facts and tell it not to add any."
+    },
+    {
+      "id": "chapter-3-listings-that-are-true-and-sell",
+      "title": "Chapter 3: Listings That Are True and Sell",
+      "free": false,
+      "minutes": 3,
+      "teaser": "A good listing does two jobs. It brings the right people, and it keeps the wrong ones away."
+    },
+    {
+      "id": "chapter-4-photos-video-and-social-media",
+      "title": "Chapter 4: Photos, Video and Social Media",
+      "free": false,
+      "minutes": 2,
+      "teaser": "People see your pictures first. AI can now change a photo in seconds."
+    },
+    {
+      "id": "chapter-5-answering-enquiries-fast",
+      "title": "Chapter 5: Answering Enquiries Fast",
+      "free": false,
+      "minutes": 3,
+      "teaser": "The first clear answer often wins the client. But a fast answer that is wrong costs you more than a slow one."
+    },
+    {
+      "id": "chapter-6-follow-up-without-annoying-people",
+      "title": "Chapter 6: Follow-Up Without Annoying People",
+      "free": false,
+      "minutes": 2,
+      "teaser": "Many clients do not say no. They become quiet. Good follow-up helps them decide."
+    },
+    {
+      "id": "chapter-7-prices-and-market-research",
+      "title": "Chapter 7: Prices and Market Research",
+      "free": false,
+      "minutes": 2,
+      "teaser": "A client asks, \"Is this a fair price?\" This is where AI is most dangerous and also quite helpful."
+    },
+    {
+      "id": "chapter-8-offers-negotiation-and-paperwork",
+      "title": "Chapter 8: Offers, Negotiation and Paperwork",
+      "free": false,
+      "minutes": 2,
+      "teaser": "This part of the work has money and law in it. AI can make things clear."
+    },
+    {
+      "id": "chapter-9-trust-fraud-and-the-rules",
+      "title": "Chapter 9: Trust, Fraud and the Rules",
+      "free": false,
+      "minutes": 4,
+      "teaser": "The market is full of copied photos, fake owners and \"agents\" who vanish with a deposit. AI makes such tricks easier."
+    },
+    {
+      "id": "chapter-10-your-30-day-plan",
+      "title": "Chapter 10: Your 30-Day Plan",
+      "free": false,
+      "minutes": 1,
+      "teaser": "Do not change everything at once. Spend about 15 minutes a day, five days a week."
+    },
+    {
+      "id": "extras-30-prompts-for-agents",
+      "title": "Extras: 30 Prompts for Agents",
+      "free": false,
+      "minutes": 2,
+      "teaser": "Paste your property card first when the prompt is about a property. Add the safety line: Use only the facts on the card."
+    },
+    {
+      "id": "one-page-checklist",
+      "title": "One-Page Checklist",
+      "free": false,
+      "minutes": 1,
+      "teaser": "Before I use AI My property card is complete I have marked what is not checked yet I have removed names, numbers and private prices Before I publish Every fact matches the property and the papers The units and the sums are correct The \"good to know\" line is there Photos are real, and digital changes are labelled I have the owner's written permission I…"
+    },
+    {
+      "id": "sources-and-further-reading",
+      "title": "Sources and Further Reading",
+      "free": false,
+      "minutes": 1,
+      "teaser": "These sources were checked in December 2026. Rules change, so look for the newest version."
+    },
+    {
+      "id": "about-the-author",
+      "title": "About the Author",
+      "free": false,
+      "minutes": 1,
+      "teaser": "Samuel Gideon Omurok is the founder of Novaris AI Training and Publishing. Born in Serere District in eastern Uganda in 1982, Samuel attended St. Aloysius Demonstration Primary School in Ngora, then Teso College Aloet for his ordinary-level secondary education and Teso Integrated Secondary School for advanced level."
+    }
+  ]
+}
