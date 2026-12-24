@@ -4,6 +4,13 @@ import { useApp } from '../context/AppContext';
 // Generated gradient covers — no images needed.
 export default function BookCover({ book, className = '' }) {
   const { t } = useApp();
+  if (book.cover_image) {
+    return (
+      <div className={`relative aspect-[3/4] overflow-hidden rounded-2xl shadow-card ${className}`}>
+        <img src={book.cover_image} alt={`${book.title}, ${book.author_name}`} className="h-full w-full object-cover object-bottom" />
+      </div>
+    );
+  }
   const [a, b] = book.cover_gradient || ['#7c3aed', '#2563eb'];
   const seed = book.slug.length;
   return (

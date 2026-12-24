@@ -98,6 +98,10 @@ This starts the Vite frontend and a local API server together. Open **http://loc
 
 Full manuscripts (`content/ebooks/*.md`) are **git-ignored** because this repository is public. The build turns each manuscript into JSON. Free sections keep their full text, and locked sections keep only their title and a short teaser. The build fails if any locked text would be published.
 
+## Selling an eBook through Selar
+
+Paste the book's Selar product link into `src/data/storeLinks.js` and push. "Coming soon" becomes a **Buy** button that opens Selar. Clear the link to take the book off sale. Only `https` links on `selar.com` or `selar.co` are accepted.
+
 ## Deployment
 
 The site deploys on **Vercel**. Add `DATABASE_URL` and `JWT_SECRET` as environment variables in the Vercel project. The API routes are mapped in `vercel.json`.

@@ -4,6 +4,9 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Search, X, GraduationCap, BookOpen, SearchX, Loader2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { api } from '../lib/api';
+import { originals } from '../data/originals';
+
+const findBooks = (s) => originals.filter((b) => `${b.title} ${b.subtitle} ${b.category}`.toLowerCase().includes(s.toLowerCase()));
 
 export default function SearchDialog() {
   const { t, searchOpen, setSearchOpen } = useApp();
@@ -29,8 +32,8 @@ export default function SearchDialog() {
     const timer = setTimeout(async () => {
       try {
         const qs = encodeURIComponent(s);
-        const [c, e] = await Promise.all([api(`/courses?q=${qs}`, { signal: ctrl.signal }), api(`/ebooks?q=${qs}`, { signal: ctrl.signal })]);
-        setResults({ courses: c.courses.slice(0, 6), ebooks: e.ebooks.slice(0, 6), error: false });
+        const c = await api(`/courses?q=${qs}`, { signal: ctrl.signal });
+        setResults({ courses: c.courses.slice(0, 6), ebooks: findBooks(s), error: false });
       } catch (err) {
         if (err.name !== 'AbortError') setResults({ courses: [], ebooks: [], error: true });
       } finally {
@@ -76,7 +79,7 @@ export default function SearchDialog() {
               {results?.ebooks?.length > 0 && (
                 <Section label={t('search.ebooks')}>
                   {results.ebooks.map((b) => (
-                    <Row key={b.slug} icon={BookOpen} title={b.title} meta={`${b.author_name} · ${b.author_country}`} onClick={() => go(`/ebooks/${b.slug}/read`)} />
+                    <Row key={b.slug} icon={BookOpen} title={b.title} meta={b.author} onClick={() => go(`/ebooks/${b.slug}`)} />
                   ))}
                 </Section>
               )}

@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, BookOpen, Sparkles, Users, Globe, Award, Library, PlayCircle, Calendar, PenTool } from 'lucide-react';
+import { ArrowRight, BookOpen, Sparkles, Award, PlayCircle, Calendar, PenTool } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { Counter, fadeUp } from '../components/ui';
-import WorldMap from '../components/WorldMap';
+import { fadeUp } from '../components/ui';
 import TipOfDay from '../components/TipOfDay';
 import ContactBlock from '../components/ContactBlock';
 import FreeResources from '../components/FreeResources';
@@ -13,18 +12,13 @@ import { CardGridSkeleton } from '../components/states';
 import { useAuth } from '../context/AuthContext';
 import useApi from '../hooks/useApi';
 import { formatPrice, tools } from '../data/constants';
+import { originals, coverProps } from '../data/originals';
 
 export default function Landing() {
   const { t, currency } = useApp();
   const { user } = useAuth();
   const { data } = useApi('/stats');
   const startTo = user ? '/dashboard' : '/signup';
-  const stats = [
-    { key: 'learners', value: data?.learners ?? 0, icon: Users },
-    { key: 'countries', value: data?.countries ?? 0, icon: Globe },
-    { key: 'completed', value: data?.completed ?? 0, icon: Award },
-    { key: 'ebooks', value: data?.ebooks ?? 0, icon: Library },
-  ];
   const features = t('hero.features');
   const featureIcons = [PlayCircle, Calendar, Award, PenTool];
 
@@ -49,33 +43,7 @@ export default function Landing() {
           </motion.div>
         </motion.div>
 
-        {/* stats */}
-        <div className="mx-auto mt-14 grid max-w-5xl grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {stats.map(({ key, value, icon: Icon, suffix }, i) => (
-            <motion.div key={key} variants={fadeUp} custom={i + 4} initial="hidden" animate="show" whileHover={{ y: -4 }} className="glass p-5 text-left">
-              <Icon size={20} className="text-violet-400" />
-              <p className="mt-3 font-display text-2xl font-bold sm:text-4xl"><Counter to={value} suffix={suffix} /></p>
-              <p className="mt-1 text-xs text-muted sm:text-sm">{t(`hero.stats.${key}`)}</p>
-            </motion.div>
-          ))}
-        </div>
       </section>
-
-      {/* MAP */}
-      <motion.section initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }} className="glass relative overflow-hidden p-4 sm:p-8">
-        <div className="absolute inset-0 bg-gradient-to-b from-violet-600/10 to-transparent" />
-        <div className="relative mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="text-2xl font-bold sm:text-3xl">{t('hero.mapTitle')}</h2>
-            <p className="text-sm text-muted">{t('hero.mapCaption', { n: data?.countries ?? 0 })}</p>
-          </div>
-          <span className="flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-400">
-            <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" /></span>
-            {t('hero.activeWeek')}<Counter to={data?.activeThisWeek ?? 0} duration={1.5} />
-          </span>
-        </div>
-        <div className="relative"><WorldMap points={data?.countryList} /></div>
-      </motion.section>
 
       {/* TOOLS strip */}
       <section>
@@ -125,22 +93,22 @@ export default function Landing() {
         ) : <CardGridSkeleton count={4} className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4" />}
       </section>
 
-      {/* BESTSELLING EBOOKS */}
+      {/* NOVARIS EBOOKS */}
       <section>
         <div className="mb-6 flex items-end justify-between">
-          <h2 className="text-3xl font-bold">{t('hero.bestsellers')}</h2>
+          <h2 className="text-3xl font-bold">{t('originals.stripTitle')}</h2>
           <Link to="/ebooks" className="flex min-h-[40px] items-center gap-1 text-sm font-semibold text-violet-400 hover:text-violet-300">{t('hero.ctaBooks')} <ArrowRight size={16} /></Link>
         </div>
-        <div className="grid gap-5 sm:grid-cols-3">
-          {(data?.bestsellers || []).map((b, i) => (
+        <div className="grid gap-5 sm:grid-cols-2">
+          {originals.map((b, i) => (
             <motion.div key={b.slug} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }} whileHover={{ y: -6 }}>
-              <Link to={`/ebooks/${b.slug}/read`} className="glass group flex items-center gap-4 p-4 transition-shadow hover:shadow-glow">
-                <BookCover book={b} className="w-24 shrink-0 transition group-hover:-rotate-2" />
+              <Link to={`/ebooks/${b.slug}`} className="glass group flex items-center gap-4 p-4 transition-shadow hover:shadow-glow">
+                <BookCover book={coverProps(b)} className="w-24 shrink-0 transition group-hover:-rotate-2" />
                 <div className="min-w-0">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-gold">{t('hero.bestsellerBadge')}</p>
+                  {!b.buyUrl && <p className="text-[11px] font-bold uppercase tracking-wider text-gold">{t('originals.comingSoon')}</p>}
                   <p className="mt-1 font-semibold leading-snug">{b.title}</p>
-                  <p className="mt-1 text-xs text-muted">{b.author_name} · {b.author_country}</p>
-                  <p className="mt-2 font-display font-bold">{formatPrice(b.price_usd, currency) || t('courses.free')}</p>
+                  <p className="mt-1 text-xs text-muted">{t('originals.by', { author: b.author })}</p>
+                  <p className="mt-2 font-display font-bold">{formatPrice(b.price, currency) || t('courses.free')}</p>
                 </div>
               </Link>
             </motion.div>

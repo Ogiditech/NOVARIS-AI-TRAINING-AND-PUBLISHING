@@ -1,7 +1,6 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Sparkles, Quote, Star, ArrowLeft } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Sparkles, ArrowLeft } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { LogoMark } from './Logo';
 
@@ -19,43 +18,6 @@ function SparkleField() {
           <Sparkles size={s.size} className={i % 3 === 0 ? 'text-gold' : 'text-white'} />
         </motion.span>
       ))}
-    </div>
-  );
-}
-
-function Testimonials({ compact = false }) {
-  const { t } = useApp();
-  const list = t('auth.testimonials');
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const id = setInterval(() => setI((x) => (x + 1) % list.length), 6000);
-    return () => clearInterval(id);
-  }, [list.length]);
-  const item = list[i];
-  return (
-    <div className={compact ? '' : 'rounded-3xl border border-white/20 bg-white/10 p-6 backdrop-blur-md'}>
-      <AnimatePresence mode="wait">
-        <motion.figure key={i} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.45 }}>
-          {!compact && (
-            <div className="mb-3 flex items-center gap-1 text-gold">
-              {[0, 1, 2, 3, 4].map((s) => <Star key={s} size={14} className="fill-gold" />)}
-            </div>
-          )}
-          <blockquote className={compact ? 'line-clamp-2 text-sm text-white/90' : 'text-lg leading-relaxed text-white'}>
-            {!compact && <Quote size={22} className="mb-2 text-white/50" />}
-            {item.quote}
-          </blockquote>
-          <figcaption className={`flex items-center gap-3 ${compact ? 'mt-2' : 'mt-5'}`}>
-            {!compact && <span className="grid h-10 w-10 place-items-center rounded-full bg-white/20 font-display font-bold text-white">{item.name.split(' ').map((n) => n[0]).join('')}</span>}
-            <span className="text-sm text-white/80"><span className="font-semibold text-white">{item.name}</span> · {item.role}, {item.country}</span>
-          </figcaption>
-        </motion.figure>
-      </AnimatePresence>
-      {!compact && (
-        <div className="mt-5 flex gap-1.5">
-          {list.map((_, d) => <button key={d} onClick={() => setI(d)} aria-label={t('auth.showTestimonial', { n: d + 1 })} className={`h-1.5 rounded-full transition-all ${d === i ? 'w-8 bg-white' : 'w-3 bg-white/40'}`} />)}
-        </div>
-      )}
     </div>
   );
 }
@@ -84,12 +46,9 @@ export default function AuthLayout({ children }) {
             <Link to="/" className="flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 text-sm text-white/80 hover:bg-white/10 hover:text-white"><ArrowLeft size={16} /> <span className="hidden sm:inline">{t('auth.backHome')}</span></Link>
           </div>
 
-          <div className="mt-5 lg:hidden"><Testimonials compact /></div>
-
           <div className="mt-auto hidden lg:block">
             <h2 className="max-w-md text-4xl font-bold leading-tight xl:text-5xl">{t('auth.sideTitle')}</h2>
             <p className="mt-3 max-w-md text-white/80">{t('auth.sideSub')}</p>
-            <div className="mt-8 max-w-md"><Testimonials /></div>
           </div>
         </div>
       </section>

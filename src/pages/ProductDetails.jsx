@@ -2,14 +2,14 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, Star, Download, CheckCircle2, Copy, Check, Layers, PackageSearch, Tag, FileType, HardDrive, Hash, BarChart3, Shapes, Award, ArrowRight } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Copy, Check, Layers, PackageSearch, Tag, FileType, HardDrive, Hash, BarChart3, Shapes, ArrowRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import useApi from '../hooks/useApi';
 import useProductActions from '../hooks/useProductActions';
 import { EmptyState } from '../components/ui';
 import { ErrorState, PageSkeleton } from '../components/states';
 import ProductCover from '../components/ProductCover';
-import ProductCard, { OwnedBadge, PriceTag, StackedCovers, compact } from '../components/ProductCard';
+import ProductCard, { OwnedBadge, PriceTag, StackedCovers } from '../components/ProductCard';
 import ProductAction from '../components/ProductAction';
 import CurrencySelector from '../components/CurrencySelector';
 import { formatPrice } from '../data/constants';
@@ -126,7 +126,6 @@ export default function ProductDetails() {
             <ProductCover product={product} size="xl" className="relative aspect-square shadow-card" />
           )}
           <div className="absolute left-4 top-4 flex flex-wrap gap-2">
-            {product.is_bestseller && <span className="flex items-center gap-1 rounded-full bg-gradient-to-r from-gold to-amber-400 px-3 py-1 text-xs font-bold text-[#2a1a00] shadow-lg"><Award size={13} /> {t('products.bestseller')}</span>}
             {owned && <OwnedBadge />}
           </div>
         </motion.div>
@@ -138,14 +137,6 @@ export default function ProductDetails() {
           </div>
           <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">{product.title}</h1>
           <p className="mt-2 text-lg text-muted">{product.subtitle}</p>
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-            <span className="flex items-center gap-1.5" aria-label={t('products.ratingLabel', { n: product.rating })}>
-              {[1, 2, 3, 4, 5].map((i) => <Star key={i} size={16} className={i <= Math.round(product.rating) ? 'fill-gold text-gold' : 'text-line/40'} />)}
-              <span className="ml-1 font-semibold">{product.rating}</span>
-            </span>
-            <span className="flex items-center gap-1.5 text-muted"><Download size={16} /> {t('products.downloads', { n: compact(product.download_count) })}</span>
-          </div>
-
           <dl className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3">
             {specs.map(([Icon, label, value]) => (
               <div key={label} className="rounded-2xl border border-line/10 bg-surface/50 p-3">

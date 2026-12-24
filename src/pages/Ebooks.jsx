@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { BookOpen, ShoppingBag, Check, FileText, PenTool, Search, SearchX, Loader2, Award, Gift, Clock, Lock, Sparkles } from 'lucide-react';
+import { BookOpen, ShoppingBag, Check, FileText, PenTool, Search, SearchX, Loader2, Gift, Clock, Lock, Sparkles } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import useApi from '../hooks/useApi';
 import useRequireLogin from '../hooks/useRequireLogin';
@@ -10,9 +10,11 @@ import { celebrate } from '../lib/celebrate';
 import { SectionHeader, EmptyState } from '../components/ui';
 import { CardGridSkeleton, ErrorState } from '../components/states';
 import BookCover from '../components/BookCover';
+import BuyButton from '../components/BuyButton';
 import PublishSection from '../components/PublishSection';
 import { categories, formatPrice } from '../data/constants';
 import { originals, coverProps } from '../data/originals';
+import { showSampleBooks } from '../data/siteMode';
 
 // Books written and published by Novaris (built from content/ebooks) — shown above the catalogue.
 function Originals() {
@@ -45,7 +47,8 @@ function Originals() {
                   {price && <span className="font-display text-sm font-bold text-ink">{price}</span>}
                 </div>
                 <div className="mt-auto flex flex-wrap gap-2 pt-3">
-                  <Link to={`/ebooks/${b.slug}/read`} className="btn-primary !px-3 !py-2 text-xs"><BookOpen size={15} /> {t('originals.readSample')}</Link>
+                  <BuyButton book={b} iconSize={15} className="!px-3 !py-2 text-xs" />
+                  <Link to={`/ebooks/${b.slug}/read`} className={`${b.buyUrl ? 'btn-ghost' : 'btn-primary'} !px-3 !py-2 text-xs`}><BookOpen size={15} /> {t('originals.readSample')}</Link>
                   <Link to={`/ebooks/${b.slug}`} className="btn-ghost !px-3 !py-2 text-xs">{t('originals.details')}</Link>
                 </div>
               </div>
@@ -90,7 +93,6 @@ function BookCard({ book, index }) {
           <BookCover book={book} className="transition-shadow duration-300 group-hover:shadow-glow" />
         </Link>
         {owned && <span className="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-emerald-500 px-2 py-1 text-[10px] font-bold text-white shadow-lg"><Check size={12} /> {t('ebooks.owned')}</span>}
-        {book.is_bestseller && !owned && <span className="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-gold px-2 py-1 text-[10px] font-bold text-[#2a1a00] shadow-lg"><Award size={12} /> {t('products.bestseller')}</span>}
       </motion.div>
       <div className="mt-3 flex flex-1 flex-col">
         <h3 className="font-semibold leading-snug">{book.title}</h3>
@@ -143,7 +145,7 @@ export default function Ebooks() {
     if (debounced) qs.set('q', debounced);
     return `/ebooks${qs.toString() ? `?${qs}` : ''}`;
   }, [cat, debounced]);
-  const { data, error, loading, reload } = useApi(path);
+  const { data, error, loading, reload } = useApi(path, { enabled: showSampleBooks });
   const list = data?.ebooks || [];
 
   return (
@@ -153,6 +155,7 @@ export default function Ebooks() {
         action={<a href="#publish" className="btn-ghost"><PenTool size={16} /> {t('ebooks.publishTitle')}</a>}
       />
       <Originals />
+      {showSampleBooks && (<>
       <div className="mb-8 space-y-4">
         <label className="relative block max-w-md">
           <span className="sr-only">{t('ebooks.searchLabel')}</span>
@@ -174,6 +177,7 @@ export default function Ebooks() {
           {list.map((b, i) => <BookCard key={b.slug} book={b} index={i} />)}
         </div>
       )}
+      </>)}
       <PublishSection />
     </div>
   );

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Award, BarChart3, CheckCircle2, Clock, Languages, Loader2, Lock, PlayCircle, Star, Users, Eye, GraduationCap, SearchX } from 'lucide-react';
+import { ArrowLeft, Award, BarChart3, CheckCircle2, Clock, Languages, Loader2, Lock, PlayCircle, Eye, GraduationCap, SearchX } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import useApi from '../hooks/useApi';
 import useRequireLogin from '../hooks/useRequireLogin';
@@ -77,7 +77,7 @@ export default function CourseDetails() {
 
   const facts = [
     [Clock, hours(course.duration_minutes)], [PlayCircle, t('courses.lessons', { n: lessons.length })],
-    [BarChart3, course.level], [Languages, course.language], [Users, t('courseDetails.learners', { n: course.learners.toLocaleString() })],
+    [BarChart3, course.level], [Languages, course.language],
   ];
 
   return (
@@ -99,7 +99,6 @@ export default function CourseDetails() {
           <h1 className="mt-4 text-3xl font-bold leading-tight sm:text-5xl">{course.title}</h1>
           <p className="mt-3 text-lg text-white/85">{course.subtitle}</p>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/90">
-            <span className="flex items-center gap-1.5"><Star size={16} className="fill-gold text-gold" /> <b>{course.rating}</b> ({course.rating_count.toLocaleString()})</span>
             {facts.map(([FIcon, label]) => <span key={label} className="flex items-center gap-1.5"><FIcon size={16} /> {label}</span>)}
           </div>
           {enrolled && (

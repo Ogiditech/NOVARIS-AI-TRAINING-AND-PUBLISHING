@@ -1,11 +1,11 @@
 {
   "slug": "ai-for-beginners",
   "title": "AI for Beginners",
-  "subtitle": "A Novaris AI Training and Publishing Guide",
+  "subtitle": "A Plain-Language Guide to Using AI at Work, in Your Studies and at Home",
   "author": "Samuel Gideon Omurok",
   "publisher": "Novaris AI Training and Publishing",
   "edition": "First edition, November 2026",
-  "price": 7.99,
+  "price": 2.99,
   "currency": "USD",
   "status": "coming-soon",
   "category": "AI Basics",
@@ -13,23 +13,17 @@
     "#1d4ed8",
     "#0d9488"
   ],
+  "coverImage": "/covers/ai-for-beginners.jpg",
   "description": "This book is for anyone who has heard about artificial intelligence but has never used it with confidence. You do not need a technical background, a computer science degree or any coding skills.",
-  "minutes": 13,
-  "freeCount": 3,
+  "minutes": 12,
+  "freeCount": 2,
   "sections": [
-    {
-      "id": "copyright-and-disclaimer",
-      "title": "Copyright and Disclaimer",
-      "free": true,
-      "minutes": 1,
-      "content": "© 2026 Novaris AI Training and Publishing. All rights reserved.\n\nNo part of this book may be copied, shared or reproduced in any form without written permission from the publisher, except for short quotations in reviews.\n\nFirst edition, November 2026.\n\nChatGPT, Claude, Gemini and Copilot are trademarks of their respective owners. Novaris AI Training and Publishing is not affiliated with or endorsed by these companies.\n\n### Disclaimer\n\nThis book is for general education only. It is not legal, financial, medical or professional advice. AI tools, features and prices change quickly; the information here was current as of November 2026. Always check important facts with official sources and qualified professionals before acting on them. The author and publisher accept no liability for decisions made based on this book."
-    },
     {
       "id": "introduction",
       "title": "Introduction",
       "free": true,
       "minutes": 1,
-      "content": "This book is for anyone who has heard about artificial intelligence but has never used it with confidence. You do not need a technical background, a computer science degree or any coding skills. If you can send a message on your phone, you can use AI.\n\nAI is no longer something only engineers talk about. Teachers use it to plan lessons. Shop owners use it to write product descriptions. Students use it to understand hard topics. Job seekers use it to improve their CVs. People who learn to use it well save hours every week, and people who ignore it risk being left behind.\n\n### What you will learn\n\nBy the end of this guide, you will be able to:\n\n- Explain in simple words what AI is and what it is not\n- Understand how popular AI assistants like ChatGPT, Claude and Gemini work\n- Write clear instructions (called prompts) that get useful answers\n- Use AI for real tasks at work, in your studies, in business and at home\n- Protect your privacy and spot AI mistakes before they cause problems\n- Follow a simple 30-day plan to build the habit of using AI\n\n### How to use this book\n\nEach chapter is short and practical. Read one chapter at a time, then try the exercise at the end before moving on. Keep an AI assistant open on your phone or computer as you read, and test the examples yourself. Reading about AI helps, but using it is how you really learn.\n\nLet us begin with the most basic question: what exactly is AI?"
+      "content": "This book is for anyone who has heard about artificial intelligence but has never used it with confidence. You do not need a technical background, a computer science degree or any coding skills. If you can send a message on your phone, you can use AI.\n\nAI is no longer something only engineers talk about. Teachers use it to plan lessons. Shop owners use it to write product descriptions. Students use it to understand hard topics. Job seekers use it to improve their CVs. People who learn to use it well can save hours every week.\n\n### What you will learn\n\nBy the end of this guide, you will be able to:\n\n- Explain in simple words what AI is and what it is not\n- Understand how popular AI assistants like ChatGPT, Claude and Gemini work\n- Write clear instructions (called prompts) that get useful answers\n- Use AI for real tasks at work, in your studies, in business and at home\n- Protect your privacy and spot AI mistakes before they cause problems\n- Follow a simple 30-day plan to build the habit of using AI\n\n### How to use this book\n\nEach chapter is short and practical. Read one chapter at a time, then try the exercise at the end before moving on. Keep an AI assistant open on your phone or computer as you read, and test the examples yourself. Reading about AI helps, but using it is how you really learn.\n\nLet us begin with the most basic question: what exactly is AI?"
     },
     {
       "id": "chapter-1-what-ai-really-is",

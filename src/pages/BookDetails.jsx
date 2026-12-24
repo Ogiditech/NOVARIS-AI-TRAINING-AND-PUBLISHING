@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, BookOpen, Clock, Lock, ShoppingBag, Building2, CalendarDays, Layers, Unlock } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import BookCover from '../components/BookCover';
+import BuyButton from '../components/BuyButton';
 import NotifyButtons from '../components/NotifyButtons';
 import { EmptyState } from '../components/ui';
 import { findOriginal, coverProps } from '../data/originals';
@@ -42,15 +43,19 @@ export default function BookDetails() {
           </div>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Link to={`/ebooks/${book.slug}/read`} className="btn-primary"><BookOpen size={17} /> {t('originals.readSample')}</Link>
-            <span className="relative inline-flex">
-              <button type="button" disabled={soon} aria-describedby="buy-note" className="btn-ghost pr-4 disabled:cursor-not-allowed disabled:opacity-80">
-                <ShoppingBag size={17} /> {t('originals.buy')}{price && <span className="font-display font-bold">· {price}</span>}
-              </button>
-              {soon && <span className="pointer-events-none absolute -right-2 -top-2.5 rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#2a1a00] shadow">{t('originals.comingSoon')}</span>}
-            </span>
+            <BuyButton book={book} />
+            <Link to={`/ebooks/${book.slug}/read`} className={book.buyUrl ? 'btn-ghost' : 'btn-primary'}><BookOpen size={17} /> {t('originals.readSample')}</Link>
+            {!book.buyUrl && (
+              <span className="relative inline-flex">
+                <button type="button" disabled={soon} aria-describedby="buy-note" className="btn-ghost pr-4 disabled:cursor-not-allowed disabled:opacity-80">
+                  <ShoppingBag size={17} /> {t('originals.buy')}{price && <span className="font-display font-bold">· {price}</span>}
+                </button>
+                {soon && <span className="pointer-events-none absolute -right-2 -top-2.5 rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#2a1a00] shadow">{t('originals.comingSoon')}</span>}
+              </span>
+            )}
           </div>
           {soon && <p id="buy-note" className="mt-2 text-xs text-muted">{t('originals.buySoon')}</p>}
+          {book.buyUrl && <p className="mt-2 text-xs text-muted">{t('originals.buyNote')}</p>}
 
           <dl className="mt-7 grid gap-3 text-sm sm:grid-cols-2">
             <div className="flex items-start gap-2"><Building2 size={16} className="mt-0.5 shrink-0 text-violet-400" /><div><dt className="text-xs text-muted">{t('originals.publisher')}</dt><dd>{book.publisher}</dd></div></div>

@@ -8,7 +8,7 @@ import { CardGridSkeleton, ErrorState } from '../components/states';
 import CourseCard, { categoryIcons } from '../components/CourseCard';
 import { categories, courseLanguages, levels } from '../data/constants';
 
-const SORTS = ['popular', 'newest', 'rating', 'priceAsc', 'priceDesc'];
+const SORTS = ['popular', 'newest', 'priceAsc', 'priceDesc'];
 
 export default function Courses() {
   const { t } = useApp();

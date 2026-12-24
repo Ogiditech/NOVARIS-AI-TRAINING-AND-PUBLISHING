@@ -6,6 +6,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { ArrowLeft, ChevronLeft, ChevronRight, Lock, List, X, Minus, Plus, Sparkles } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import BuyButton from '../components/BuyButton';
 import NotifyButtons from '../components/NotifyButtons';
 import { ErrorState, Skeleton } from '../components/states';
 import { findOriginal, loadOriginal } from '../data/originals';
@@ -197,9 +198,9 @@ function Reader({ meta }) {
                   <div className="pointer-events-none absolute -top-24 right-0 h-48 w-48 rounded-full bg-violet-600/20 blur-3xl" />
                   <div className="relative">
                     <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gold/15 text-gold"><Lock size={22} /></div>
-                    <h2 className="mt-4 font-display text-xl font-semibold text-ink">{t('originals.fullSoon')}</h2>
-                    <p className="mt-1 max-w-md text-sm leading-relaxed text-muted">{t('originals.lockedBody')}</p>
-                    <NotifyButtons book={book} className="mt-5" />
+                    <h2 className="mt-4 font-display text-xl font-semibold text-ink">{t(meta.buyUrl ? 'originals.fullAvailable' : 'originals.fullSoon')}</h2>
+                    <p className="mt-1 max-w-md text-sm leading-relaxed text-muted">{t(meta.buyUrl ? 'originals.lockedBuy' : 'originals.lockedBody')}</p>
+                    {meta.buyUrl ? <BuyButton book={meta} className="mt-5" /> : <NotifyButtons book={book} className="mt-5" />}
                   </div>
                 </div>
               </>

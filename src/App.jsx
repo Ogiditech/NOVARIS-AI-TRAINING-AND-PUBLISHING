@@ -9,11 +9,13 @@ import Toasts from './components/Toasts';
 import SearchDialog from './components/SearchDialog';
 import CheckoutModal from './components/CheckoutModal';
 import Page from './components/Page';
+import DemoNotice from './components/DemoNotice';
 import { DatabaseDown, PageSkeleton, RequireAuth } from './components/states';
 import { useAuth } from './context/AuthContext';
 import Landing from './pages/Landing';
 import NotFound from './pages/NotFound';
 import { findOriginal } from './data/originals';
+import { showSampleBooks } from './data/siteMode';
 
 // Heavier screens are loaded on demand to keep the first load fast.
 const Dashboard = lazy(() => import('./pages/Dashboard'));
@@ -43,7 +45,8 @@ const privatePage = (el) => page(<RequireAuth>{el}</RequireAuth>);
 // Novaris Originals (built from content/ebooks) use the chapter reader; catalogue eBooks keep their sample reader.
 function ReaderRoute() {
   const { slug } = useParams();
-  return findOriginal(slug) ? <BookReader /> : <EbookReader />;
+  if (findOriginal(slug)) return <BookReader />;
+  return showSampleBooks ? <EbookReader /> : <NotFound />;
 }
 
 export default function App() {
@@ -70,6 +73,7 @@ export default function App() {
       <div className="relative z-10 lg:pl-72">
         <Topbar />
         <main className="mx-auto w-full max-w-7xl px-4 pb-28 pt-4 sm:px-6 lg:px-10 lg:pb-12">
+          <DemoNotice />
           {status === 'offline' ? (
             <DatabaseDown fullPage onRetry={refresh} />
           ) : (

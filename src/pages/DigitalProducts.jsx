@@ -50,7 +50,7 @@ export function ProductsHero() {
 }
 
 // Sort options — the API does the sorting.
-const SORTS = ['popular', 'newest', 'rating', 'priceAsc', 'priceDesc'];
+const SORTS = ['popular', 'newest', 'priceAsc', 'priceDesc'];
 
 export default function DigitalProducts() {
   const { t } = useApp();

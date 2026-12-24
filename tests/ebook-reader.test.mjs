@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 import { BOOKS, lockedSentences } from '../scripts/build-ebooks.js';
+import { storeLinks, selarLink } from '../src/data/storeLinks.js';
 
 const BASE = process.env.BASE || 'http://localhost:5190';
 const OUT = fileURLToPath(new URL('./output/', import.meta.url));
@@ -17,6 +18,7 @@ const meta = index.find((b) => b.slug === SLUG);
 if (!meta) { console.error(`No built book "${SLUG}" — run npm run build:ebooks first.`); process.exit(1); }
 const manuscript = fs.existsSync(config.source) ? config.source : meta.testBuild ? 'tests/fixtures/sample-ebook.md' : null;
 const secrets = manuscript ? lockedSentences(config, fs.readFileSync(manuscript, 'utf8')) : [];
+const buyUrl = selarLink(storeLinks[SLUG]); // set = on sale through Selar, empty = coming soon
 const firstFree = meta.toc.find((s) => s.free);
 const firstLocked = meta.toc.find((s) => !s.free);
 const fullBook = JSON.parse(fs.readFileSync(new URL(`../src/data/ebooks/${SLUG}.json`, import.meta.url), 'utf8'));
@@ -66,14 +68,16 @@ try {
   let page = await newPage();
   await go(page, '/ebooks');
   let tx = await text(page);
-  check('Listing', 'book appears in the eBooks store with "Coming soon"', tx.includes(meta.title) && await page.$(`[data-original="${SLUG}"]`) && (await page.$eval(`[data-original="${SLUG}"]`, (e) => e.innerText)).includes('Coming soon'));
+  check('Listing', buyUrl ? 'book appears in the eBooks store with a Buy button' : 'book appears in the eBooks store with "Coming soon"', tx.includes(meta.title) && await page.$(`[data-original="${SLUG}"]`) && (await page.$eval(`[data-original="${SLUG}"]`, (e) => e.innerText)).includes(buyUrl ? 'Buy eBook' : 'Coming soon'));
 
   // ---------- Detail page
   await go(page, `/ebooks/${SLUG}`);
   tx = await text(page);
   const buy = await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((x) => x.innerText.includes('Buy eBook')); return b && { disabled: b.disabled, badge: /coming soon/i.test(b.parentElement.innerText) }; });
   check('Detail', 'cover, title, subtitle, author, description', await page.$('[data-book] .aspect-\\[3\\/4\\]') && tx.includes(meta.title) && tx.includes(meta.subtitle) && tx.includes(meta.author) && tx.includes(meta.description.slice(0, 40)));
-  check('Detail', '"Read free sample" button + Buy shows "Coming soon" (disabled)', tx.includes('Read free sample') && buy?.disabled && buy?.badge, JSON.stringify(buy));
+  const buyLink = await page.evaluate(() => { const a = document.querySelector('[data-buy]'); return a && { href: a.href, target: a.target, rel: a.rel }; });
+  if (buyUrl) check('Detail', 'Buy button opens the Selar page in a new tab, no "Coming soon"', buyLink?.href === buyUrl && buyLink.target === '_blank' && buyLink.rel.includes('noopener') && !/coming soon/i.test(await page.$eval('[data-book]', (e) => e.innerText)), JSON.stringify(buyLink));
+  else check('Detail', '"Read free sample" button + Buy shows "Coming soon" (disabled)', tx.includes('Read free sample') && buy?.disabled && buy?.badge, JSON.stringify(buy));
   check('Detail', 'publisher, edition and price shown', tx.includes(meta.publisher) && tx.includes(meta.edition) && (!meta.price || tx.includes(String(meta.price))));
   const locks = await page.$$eval('ol li svg[aria-label="Locked"]', (l) => l.length);
   check('Detail', 'contents list: free sections linked, locked ones marked', locks === meta.toc.filter((s) => !s.free).length, `${locks} locks`);
@@ -140,11 +144,11 @@ try {
   await go(page, `/ebooks/${SLUG}/read?s=${firstLocked.id}`);
   tx = await page.$eval('article', (a) => a.innerText);
   const notify = await page.evaluate(() => ({ wa: document.querySelector('[data-notify=whatsapp]')?.href, target: document.querySelector('[data-notify=whatsapp]')?.target, mail: document.querySelector('[data-notify=email]')?.href }));
-  check('Locked', 'title, teaser, lock icon and "Full book coming soon"', tx.includes(firstLocked.title) && await page.$('article .book-teaser') && await page.$('article svg.lucide-lock') && tx.includes('Full book coming soon'));
+  check('Locked', buyUrl ? 'title, teaser, lock icon and Buy button' : 'title, teaser, lock icon and "Full book coming soon"', tx.includes(firstLocked.title) && await page.$('article .book-teaser') && await page.$('article svg.lucide-lock') && (buyUrl ? tx.includes('Get the full book') && (await page.$eval('article [data-buy]', (a) => a.href)) === buyUrl : tx.includes('Full book coming soon')));
   check('Locked', 'locked chapter shows no full text on screen', secrets.length > 0 && !secrets.some((s) => tx.includes(s)), `${secrets.length} private sentences checked`);
   const waText = notify.wa ? decodeURIComponent(new URL(notify.wa).searchParams.get('text') || '') : '';
-  check('Notify', '"Notify me" opens WhatsApp +971 52 460 5012 with a prefilled message', notify.wa?.startsWith('https://wa.me/971524605012?text=') && waText.includes(meta.title) && notify.target === '_blank', waText);
-  check('Notify', 'email link to samomurok@gmail.com', notify.mail?.startsWith('mailto:samomurok@gmail.com?subject='));
+  if (!buyUrl) check('Notify', '"Notify me" opens WhatsApp +971 52 460 5012 with a prefilled message', notify.wa?.startsWith('https://wa.me/971524605012?text=') && waText.includes(meta.title) && notify.target === '_blank', waText);
+  if (!buyUrl) check('Notify', 'email link to samomurok@gmail.com', notify.mail?.startsWith('mailto:samomurok@gmail.com?subject='));
   await page.screenshot({ path: `${OUT}book-locked-dark.png` });
 
   // No locked text anywhere the browser downloaded.

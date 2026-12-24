@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Star, Download, Check, Award } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import useProductActions from '../hooks/useProductActions';
 import ProductCover from './ProductCover';
@@ -21,25 +21,6 @@ export function PriceTag({ product, className = '' }) {
   return <span className={`font-display text-lg font-bold ${className}`}>{price}</span>;
 }
 
-function Ribbon() {
-  const { t } = useApp();
-  return (
-    <div className="pointer-events-none absolute -right-11 top-5 z-10 w-40 rotate-45 bg-gradient-to-r from-gold to-amber-400 py-1 text-center text-[10px] font-bold uppercase tracking-wider text-[#2a1a00] shadow-lg">
-      <Award size={11} className="-mt-0.5 mr-1 inline" />{t('products.bestseller')}
-    </div>
-  );
-}
-
-function Meta({ product }) {
-  const { t } = useApp();
-  return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-      <span className="flex items-center gap-1"><Star size={13} className="fill-gold text-gold" /> <span className="font-semibold text-ink">{product.rating}</span></span>
-      <span className="flex items-center gap-1"><Download size={13} /> {t('products.downloads', { n: compact(product.download_count) })}</span>
-    </div>
-  );
-}
-
 const ProductCard = forwardRef(function ProductCard({ product, index = 0 }, ref) {
   const { t } = useApp();
   const { isOwned } = useProductActions();
@@ -52,7 +33,6 @@ const ProductCard = forwardRef(function ProductCard({ product, index = 0 }, ref)
       whileHover={{ y: -6 }} className="group"
     >
       <Link to={`/products/${product.slug}`} className="glass relative flex h-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-glow" data-product={product.slug}>
-        {product.is_bestseller && <Ribbon />}
         <div className="relative">
           <ProductCover product={product} className="h-40" />
           <span className="absolute bottom-3 left-3 rounded-full bg-black/35 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">{t(`productTypes.${product.product_type}`)}</span>
@@ -67,8 +47,7 @@ const ProductCard = forwardRef(function ProductCard({ product, index = 0 }, ref)
             <h3 className="text-lg font-semibold leading-snug">{product.title}</h3>
             <p className="mt-1 text-xs text-muted">{product.page_or_item_count} · {product.level}</p>
           </div>
-          <div className="mt-auto flex items-end justify-between gap-2 pt-1">
-            <Meta product={product} />
+          <div className="mt-auto flex items-end justify-end gap-2 pt-1">
             <PriceTag product={product} />
           </div>
         </div>
@@ -108,7 +87,6 @@ export const BundleCard = forwardRef(function BundleCard({ product, index = 0 },
       whileHover={{ y: -6 }} className="group sm:col-span-2"
     >
       <Link to={`/products/${product.slug}`} className="glass relative flex h-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-glow sm:flex-row" data-product={product.slug}>
-        {product.is_bestseller && <Ribbon />}
         <div className="relative flex min-h-[176px] items-center justify-center overflow-hidden p-6 sm:w-[46%]" style={{ background: `linear-gradient(140deg, ${product.cover_gradient[0]}, ${product.cover_gradient[1]})` }}>
           <div className="absolute inset-0 opacity-25" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,.7) 1px, transparent 1px)', backgroundSize: '16px 16px' }} />
           <StackedCovers items={items} />
@@ -125,8 +103,7 @@ export const BundleCard = forwardRef(function BundleCard({ product, index = 0 },
             <p className="mt-1 text-sm text-muted">{product.subtitle}</p>
             <p className="mt-2 text-xs font-semibold text-muted">{t('products.includes', { n: items.length })}</p>
           </div>
-          <div className="mt-auto flex items-end justify-between gap-2 pt-1">
-            <Meta product={product} />
+          <div className="mt-auto flex items-end justify-end gap-2 pt-1">
             <div className="text-right">
               <span className="block text-xs text-muted line-through">{formatPrice(product.original_price_usd, currency)}</span>
               <PriceTag product={product} />

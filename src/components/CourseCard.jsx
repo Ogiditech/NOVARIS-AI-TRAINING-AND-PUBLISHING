@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Clock, PlayCircle, Star, Languages, BarChart3, Brain, Sparkles, Briefcase, Bot, Cloud, GraduationCap, CheckCircle2 } from 'lucide-react';
+import { Clock, PlayCircle, Languages, BarChart3, Brain, Sparkles, Briefcase, Bot, Cloud, GraduationCap, CheckCircle2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { formatPrice } from '../data/constants';
 
@@ -68,7 +68,6 @@ const CourseCard = forwardRef(function CourseCard({ course, index = 0 }, ref) {
           <div className="mt-auto flex items-center justify-between pt-2">
             <div className="flex items-center gap-2">
               <span className={`flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-semibold ${levelColor[course.level]}`}><BarChart3 size={12} /> {course.level}</span>
-              <span className="flex items-center gap-1 text-xs font-semibold"><Star size={14} className="fill-gold text-gold" /> {course.rating}</span>
             </div>
             {course.enrolled
               ? <span className="text-sm font-bold text-emerald-400">{t('courses.percentDone', { n: pct })}</span>
